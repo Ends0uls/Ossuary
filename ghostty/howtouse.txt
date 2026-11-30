@@ -1,0 +1,10 @@
+# How to use
+
+Add theme to be used 
+~/.Config/Ghostty/Theme
+Add the Ghostty File
+and then to enable go to 
+~/.Config/Ghostty
+And in config.ghostty 
+Put 
+ Theme = Ossuary 
