@@ -22,53 +22,19 @@ A dark theme built around bone, old blood, and brass. Designed to feel like some
 | Grave Dust | `#3d3630` | Borders, dividers |
 | Worn Stone | `#5a4e42` | Emphasized borders, strong dividers |
 
-## Themes
+## Ports
 
-### KDE Plasma
+Each folder is a port of Ossuary to a different platform. Ports that need extra setup have their own README inside the folder.
 
-Full KDE global theme — color scheme, Plasma theme, window decorations, and application colors.
+| Platform | Folder | Type |
+|----------|--------|------|
+| KDE Plasma | [`kde/`](kde/) | Global theme |
+| Equibop (Discord) | [`equibop/`](equibop/) | CSS theme |
+| GitHub | [`github/`](github/) | Userscript |
 
-📁 `kde/`
+### Userscripts
 
-- `ossuary.colors` — KDE color scheme
-- `plasma/` — Plasma desktop theme
-- `aurorae/` — Window decoration theme
-
-### Equibop (Discord)
-
-Custom CSS theme for the [Equibop](https://github.com/Equicord/Equibop) Discord client.
-
-📁 `equibop/`
-
-### GitHub (Userscript)
-
-Userscript that overrides GitHub's CSS variables to apply Ossuary across the entire site. Works with any GitHub color mode setting. Install with Violentmonkey or Tampermonkey.
-
-📁 `github/`
-
-- `ossuary-github.user.js`
-
-## Installation
-
-### KDE
-
-Copy the theme directories into your local KDE theme paths:
-
-```
-~/.local/share/color-schemes/ossuary.colors
-~/.local/share/plasma/desktoptheme/ossuary/
-~/.local/share/aurorae/themes/ossuary/
-```
-
-Then select Ossuary in System Settings → Appearance.
-
-### Equibop
-
-Place the CSS file in your Equibop themes directory and enable it in settings.
-
-### GitHub
-
-Install a userscript manager ([Violentmonkey](https://violentmonkey.github.io/) recommended), then add `ossuary-github.user.js`.
+Userscripts work with [Violentmonkey](https://violentmonkey.github.io/) or [Tampermonkey](https://www.tampermonkey.net/). To install one, click the **Raw** button on the `.user.js` file — your userscript manager will pick it up and auto-update it when changes are pushed.
 
 ## Contributing
 
