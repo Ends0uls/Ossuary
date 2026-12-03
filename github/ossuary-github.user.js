@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Ossuary — GitHub Theme
 // @namespace   ossuary-theme
-// @version     1.1.0
+// @version     1.2.0
 // @description Bone, old blood, and brass color theme for GitHub
 // @author      endsouls
 // @match       https://github.com/*
@@ -266,7 +266,7 @@
   --control-borderColor-rest: #3d3630 !important;
   --control-borderColor-emphasis: #5a4e42 !important;
 
-  --controlKnob-bgColor-rest: #d4c8b0 !important;
+  --controlKnob-bgColor-rest: #3d3630 !important;
   --controlKnob-bgColor-checked: #1a1613 !important;
   --controlTrack-bgColor-rest: #2e2823 !important;
   --controlTrack-bgColor-checked: #c9a84c !important;
@@ -437,22 +437,97 @@ div[data-testid="repos-file-tree-container"] [aria-selected="true"] {
   background: #5a4e42;
 }
 
-/* Segmented control buttons (Code/Blame/Preview toggle) */
+/* Toggle switch knobs — keep visible (light on dark track) */
+.ToggleSwitch .ToggleSwitch-knob,
+[class*="ToggleSwitch"] [class*="knob"],
+.toggle-switch-knob {
+  background-color: #d4c8b0 !important;
+}
+
+/* Segmented control — the wrapper, pill/knob indicator, and all buttons */
+segmented-control,
+.SegmentedControl,
+[class*="SegmentedControl"],
+ul.SegmentedControl {
+  background-color: #211e1a !important;
+}
+
+/* The selected pill/knob indicator (rendered as ::before on the list) */
+.SegmentedControl::before,
+ul.SegmentedControl::before,
+segmented-control ul::before,
+[class*="SegmentedControl"]::before {
+  background-color: #3d3630 !important;
+}
+
+/* All buttons inside segmented controls */
 .SegmentedControl-item,
+.SegmentedControl-item button,
+.SegmentedControl-item a,
 .SegmentedControl button,
 [class*="SegmentedControl"] button,
+[class*="SegmentedControl"] a,
+segmented-control button,
+segmented-control a,
 .react-code-view-header-element button,
 .react-blob-header-edit-and-raw-actions button,
 .react-blob-header-edit-and-raw-actions a {
   color: #d4c8b0 !important;
+  background-color: transparent !important;
 }
 
+/* Selected segmented control button */
 .SegmentedControl-item[aria-current="true"],
 .SegmentedControl-item--selected,
+.SegmentedControl-item[aria-current="true"] button,
+.SegmentedControl-item--selected button,
+.SegmentedControl-item[aria-current="true"] a,
+.SegmentedControl-item--selected a,
+.SegmentedControl-item[aria-current="true"] .Button,
+.SegmentedControl-item--selected .Button,
 [class*="SegmentedControl"] button[aria-current="true"],
-[class*="SegmentedControl"] button[data-selected] {
-  background-color: #3d3630 !important;
+[class*="SegmentedControl"] button[data-selected],
+[class*="SegmentedControl"] a[aria-current="true"],
+segmented-control button[aria-current="true"],
+segmented-control a[aria-current="true"],
+segmented-control [aria-current="true"],
+li[aria-current="true"] button,
+li.SegmentedControl-item--selected button {
+  background-color: transparent !important;
   color: #d4c8b0 !important;
+}
+
+/* Nuclear option: any element inside a segmented control with inline bg */
+segmented-control *,
+.SegmentedControl *,
+[class*="SegmentedControl--"] * {
+  background-color: inherit !important;
+}
+
+/* Re-assert the wrapper background after the wildcard */
+segmented-control,
+.SegmentedControl,
+[class*="SegmentedControl--"] {
+  background-color: #211e1a !important;
+}
+
+/* Re-assert the pill background after the wildcard */
+.SegmentedControl::before,
+[class*="SegmentedControl"]::before,
+segmented-control ul::before {
+  background-color: #3d3630 !important;
+}
+
+/* Scoped controlKnob override for segmented controls */
+segmented-control,
+.SegmentedControl,
+[class*="SegmentedControl"] {
+  --controlKnob-bgColor-rest: #3d3630 !important;
+  --controlKnob-bgColor-checked: #3d3630 !important;
+  --controlKnob-fgColor-rest: #d4c8b0 !important;
+  --segmentedControl-bgColor: #211e1a !important;
+  --segmentedControl-button-selected-bgColor: #3d3630 !important;
+  --bgColor-default: #211e1a !important;
 }
 
 /* Code button and similar action buttons */
