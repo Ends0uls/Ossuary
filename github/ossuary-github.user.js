@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name        Ossuary — GitHub Theme
 // @namespace   ossuary-theme
-// @version     1.0.0
+// @version     1.1.0
 // @description Bone, old blood, and brass color theme for GitHub
-// @author      Endsouls
+// @author      endsouls
 // @match       https://github.com/*
 // @match       https://gist.github.com/*
 // @grant       GM_addStyle
@@ -273,6 +273,51 @@
 
   /* ---- Markdown body ---- */
   --color-border-muted:       #2e2823 !important;
+
+  /* ---- Segmented control / action bar buttons ---- */
+  --controlKnob-fgColor-rest:          #d4c8b0 !important;
+  --controlKnob-fgColor-checked:       #1a1613 !important;
+  --control-checked-bgColor-rest:      #c9a84c !important;
+  --control-checked-bgColor-hover:     #d4b55a !important;
+  --control-checked-bgColor-active:    #b89840 !important;
+  --control-checked-fgColor-rest:      #1a1613 !important;
+  --control-checked-borderColor-rest:  #c9a84c !important;
+
+  /* ---- Segmented control (file view Code/Blame/etc.) ---- */
+  --segmentedControl-bgColor:                #211e1a !important;
+  --segmentedControl-button-bgColor-active:  #3d3630 !important;
+  --segmentedControl-button-bgColor-hover:   #2e2823 !important;
+  --segmentedControl-button-selected-bgColor: #3d3630 !important;
+  --segmentedControl-button-selected-fgColor: #d4c8b0 !important;
+  --segmentedControl-button-fgColor:         #d4c8b0 !important;
+
+  /* ---- Action list / menus ---- */
+  --actionListItem-default-bgColor-hover:    #2e2823 !important;
+  --actionListItem-default-bgColor-active:   #3d3630 !important;
+  --actionListItem-default-fgColor:          #d4c8b0 !important;
+  --actionListItem-danger-fgColor-hover:     #d4c8b0 !important;
+
+  /* ---- Button icon colors ---- */
+  --button-default-iconColor-rest:    #9e8e76 !important;
+  --button-default-fgColor-hover:     #d4c8b0 !important;
+  --button-default-fgColor-active:    #d4c8b0 !important;
+
+  /* ---- Misc icon colors ---- */
+  --fgColor-white:            #d4c8b0 !important;
+  --color-fg-white:           #d4c8b0 !important;
+
+  /* ---- Tag / token / label colors ---- */
+  --label-fgColor:            #d4c8b0 !important;
+
+  /* ---- Tree view / file explorer ---- */
+  --treeViewItem-leadingVisual-iconColor-rest: #9e8e76 !important;
+
+  /* ---- Page header ---- */
+  --color-page-header-bg:     #1a1613 !important;
+
+  /* ---- Announcement banner ---- */
+  --banner-bgColor:           #211e1a !important;
+  --banner-fgColor:           #d4c8b0 !important;
 }
 
 /* ---- Explicit overrides for elements that resist variables ---- */
@@ -390,6 +435,95 @@ div[data-testid="repos-file-tree-container"] [aria-selected="true"] {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #5a4e42;
+}
+
+/* Segmented control buttons (Code/Blame/Preview toggle) */
+.SegmentedControl-item,
+.SegmentedControl button,
+[class*="SegmentedControl"] button,
+.react-code-view-header-element button,
+.react-blob-header-edit-and-raw-actions button,
+.react-blob-header-edit-and-raw-actions a {
+  color: #d4c8b0 !important;
+}
+
+.SegmentedControl-item[aria-current="true"],
+.SegmentedControl-item--selected,
+[class*="SegmentedControl"] button[aria-current="true"],
+[class*="SegmentedControl"] button[data-selected] {
+  background-color: #3d3630 !important;
+  color: #d4c8b0 !important;
+}
+
+/* Code button and similar action buttons */
+.btn,
+.btn-sm,
+.btn-with-count,
+.BtnGroup-item,
+[class*="Button--secondary"],
+[class*="Button--invisible"],
+summary.btn {
+  color: #d4c8b0 !important;
+}
+
+/* Ensure primary buttons keep dark text on brass */
+.btn-primary,
+[class*="Button--primary"] {
+  color: #1a1613 !important;
+  background-color: #c9a84c !important;
+}
+
+/* Dropdown carets and icons inside buttons */
+.btn .octicon,
+.btn-sm .octicon,
+.BtnGroup-item .octicon,
+summary.btn .octicon,
+.btn .dropdown-caret,
+summary .dropdown-caret {
+  color: #9e8e76 !important;
+}
+
+/* File view header bar */
+.react-code-view-header-element,
+.Box-header,
+.file-header {
+  background-color: #211e1a !important;
+  color: #d4c8b0 !important;
+}
+
+/* Breadcrumb path in file view */
+.react-code-file-name-cell,
+[class*="react-code-file-name"],
+.js-path-segment,
+.final-path {
+  color: #d4c8b0 !important;
+}
+
+.js-path-segment a,
+.final-path a {
+  color: #c9a84c !important;
+}
+
+/* Code view line numbers and content */
+.react-line-number,
+.react-file-line {
+  color: #d4c8b0 !important;
+}
+
+.react-line-number {
+  color: #7a6d5b !important;
+}
+
+/* Raw/Copy/Download buttons */
+[data-testid="raw-button"],
+[data-testid="copy-button"],
+[data-testid="download-button"] {
+  color: #d4c8b0 !important;
+}
+
+/* Sticky header in file view */
+.react-code-view-header-element--sticky {
+  background-color: #211e1a !important;
 }
 
 /* Focus ring */
