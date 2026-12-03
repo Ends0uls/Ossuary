@@ -30,6 +30,7 @@ Each folder is a port of Ossuary to a different platform. Ports that need extra 
 |----------|--------|------|
 | KDE Plasma | [`kde/`](kde/) | Global theme |
 | Equibop (Discord) | [`equibop/`](equibop/) | CSS theme |
+| Ghostty | [`ghostty/`](ghostty/) | Terminal theme |
 | GitHub | [`github/`](github/) | Userscript |
 
 ### Userscripts
