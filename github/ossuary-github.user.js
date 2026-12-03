@@ -1,0 +1,403 @@
+// ==UserScript==
+// @name        Ossuary — GitHub Theme
+// @namespace   ossuary-theme
+// @version     1.0.0
+// @description Bone, old blood, and brass color theme for GitHub
+// @author      Endsouls
+// @match       https://github.com/*
+// @match       https://gist.github.com/*
+// @grant       GM_addStyle
+// @run-at      document-start
+// ==/UserScript==
+
+(function () {
+  "use strict";
+
+  const css = `
+/* ============================================================
+   OSSUARY — GitHub Theme
+   Palette: bone, old blood, brass, ash
+   ============================================================ */
+
+:root,
+[data-color-mode="dark"][data-dark-theme="dark"],
+[data-color-mode="dark"][data-dark-theme="dark_dimmed"],
+[data-color-mode="dark"][data-dark-theme="dark_high_contrast"],
+[data-color-mode="dark"][data-dark-theme="dark_colorblind"],
+[data-color-mode="dark"][data-dark-theme="dark_tritanopia"],
+[data-color-mode="auto"][data-dark-theme="dark"],
+[data-color-mode="auto"][data-dark-theme="dark_dimmed"],
+[data-color-mode="light"][data-light-theme="light"],
+[data-color-mode="light"][data-light-theme="light_high_contrast"],
+[data-color-mode="light"][data-light-theme="light_colorblind"],
+[data-color-mode="light"][data-light-theme="light_tritanopia"],
+[data-color-mode="auto"][data-light-theme="light"] {
+
+  /* ---- Base canvas ---- */
+  --bgColor-default:          #1a1613 !important;
+  --bgColor-muted:            #211e1a !important;
+  --bgColor-inset:            #15120f !important;
+  --bgColor-emphasis:         #3d3630 !important;
+
+  --color-canvas-default:     #1a1613 !important;
+  --color-canvas-overlay:     #211e1a !important;
+  --color-canvas-inset:       #15120f !important;
+  --color-canvas-subtle:      #211e1a !important;
+
+  /* ---- Foreground / text ---- */
+  --fgColor-default:          #d4c8b0 !important;  /* bone */
+  --fgColor-muted:            #9e8e76 !important;  /* weathered bone */
+  --fgColor-onEmphasis:       #1a1613 !important;
+
+  --color-fg-default:         #d4c8b0 !important;
+  --color-fg-muted:           #9e8e76 !important;
+  --color-fg-subtle:          #7a6d5b !important;
+  --color-fg-on-emphasis:     #1a1613 !important;
+
+  /* ---- Borders ---- */
+  --borderColor-default:      #3d3630 !important;
+  --borderColor-muted:        #2e2823 !important;
+  --borderColor-emphasis:     #5a4e42 !important;
+
+  --color-border-default:     #3d3630 !important;
+  --color-border-muted:       #2e2823 !important;
+  --color-border-subtle:      rgba(62,54,48,0.4) !important;
+
+  /* ---- Accent (brass) ---- */
+  --color-accent-fg:          #c9a84c !important;  /* brass */
+  --color-accent-emphasis:    #c9a84c !important;
+  --color-accent-muted:       rgba(201,168,76,0.25) !important;
+  --color-accent-subtle:      rgba(201,168,76,0.12) !important;
+
+  --fgColor-accent:           #c9a84c !important;
+  --bgColor-accent-muted:     rgba(201,168,76,0.15) !important;
+  --bgColor-accent-emphasis:  #c9a84c !important;
+  --borderColor-accent-muted: rgba(201,168,76,0.3) !important;
+  --borderColor-accent-emphasis: #c9a84c !important;
+
+  /* ---- Danger / red (old blood) ---- */
+  --color-danger-fg:          #9b3a3a !important;  /* old blood */
+  --color-danger-emphasis:    #9b3a3a !important;
+  --color-danger-muted:       rgba(155,58,58,0.25) !important;
+  --color-danger-subtle:      rgba(155,58,58,0.12) !important;
+
+  --fgColor-danger:           #9b3a3a !important;
+  --bgColor-danger-emphasis:  #9b3a3a !important;
+  --bgColor-danger-muted:     rgba(155,58,58,0.15) !important;
+  --borderColor-danger-muted: rgba(155,58,58,0.3) !important;
+  --borderColor-danger-emphasis: #9b3a3a !important;
+
+  /* ---- Success (tarnished brass-green) ---- */
+  --color-success-fg:         #7a8a4a !important;
+  --color-success-emphasis:   #7a8a4a !important;
+  --color-success-muted:      rgba(122,138,74,0.25) !important;
+  --color-success-subtle:     rgba(122,138,74,0.12) !important;
+
+  --fgColor-success:          #7a8a4a !important;
+  --bgColor-success-emphasis: #7a8a4a !important;
+  --bgColor-success-muted:    rgba(122,138,74,0.15) !important;
+
+  /* ---- Attention / warning (amber bone) ---- */
+  --color-attention-fg:       #c9944c !important;
+  --color-attention-emphasis: #c9944c !important;
+  --color-attention-muted:    rgba(201,148,76,0.25) !important;
+  --color-attention-subtle:   rgba(201,148,76,0.12) !important;
+
+  --fgColor-attention:        #c9944c !important;
+  --bgColor-attention-emphasis: #c9944c !important;
+
+  /* ---- Done / purple (dried marrow) ---- */
+  --color-done-fg:            #8b6b7a !important;
+  --color-done-emphasis:      #8b6b7a !important;
+
+  --fgColor-done:             #8b6b7a !important;
+  --bgColor-done-emphasis:    #8b6b7a !important;
+
+  /* ---- Sponsors / pink (faded blood) ---- */
+  --color-sponsors-fg:        #a85a5a !important;
+  --color-sponsors-emphasis:  #a85a5a !important;
+
+  /* ---- Closed (old blood, dim) ---- */
+  --fgColor-closed:           #7a3030 !important;
+  --bgColor-closed-emphasis:  #7a3030 !important;
+
+  /* ---- Open (brass) ---- */
+  --fgColor-open:             #c9a84c !important;
+  --bgColor-open-emphasis:    #c9a84c !important;
+
+  /* ---- Neutral ---- */
+  --bgColor-neutral-muted:    rgba(62,54,48,0.3) !important;
+  --bgColor-neutral-emphasis: #5a4e42 !important;
+  --fgColor-neutral:          #9e8e76 !important;
+
+  /* ---- Header ---- */
+  --header-bgColor:           #15120f !important;
+  --header-fgColor:           #d4c8b0 !important;
+  --header-borderColor-divider: #2e2823 !important;
+
+  --color-header-bg:          #15120f !important;
+  --color-header-text:        #d4c8b0 !important;
+  --color-header-logo:        #d4c8b0 !important;
+
+  /* ---- Sidebar / navigation ---- */
+  --bgColor-nav:              #15120f !important;
+  --color-sidenav-selectedBg: #2e2823 !important;
+
+  /* ---- Buttons ---- */
+  --button-default-bgColor-rest:    #2e2823 !important;
+  --button-default-bgColor-hover:   #3d3630 !important;
+  --button-default-bgColor-active:  #4a423a !important;
+  --button-default-fgColor-rest:    #d4c8b0 !important;
+  --button-default-borderColor-rest: #3d3630 !important;
+
+  --button-primary-bgColor-rest:    #c9a84c !important;
+  --button-primary-bgColor-hover:   #d4b55a !important;
+  --button-primary-bgColor-active:  #b89840 !important;
+  --button-primary-fgColor-rest:    #1a1613 !important;
+  --button-primary-borderColor-rest: #c9a84c !important;
+
+  --button-danger-bgColor-rest:     #2e2823 !important;
+  --button-danger-fgColor-rest:     #9b3a3a !important;
+  --button-danger-bgColor-hover:    #9b3a3a !important;
+  --button-danger-fgColor-hover:    #d4c8b0 !important;
+
+  --button-outline-bgColor-hover:   rgba(201,168,76,0.12) !important;
+  --button-outline-fgColor-rest:    #c9a84c !important;
+
+  /* ---- Tooltips ---- */
+  --bgColor-emphasis:         #3d3630 !important;
+  --tooltip-bgColor:          #3d3630 !important;
+  --tooltip-fgColor:          #d4c8b0 !important;
+
+  /* ---- Topicbar / labels ---- */
+  --color-topic-tag-bg:       rgba(201,168,76,0.12) !important;
+  --color-topic-tag-text:     #c9a84c !important;
+
+  --label-bgColor:            #2e2823 !important;
+
+  /* ---- Search ---- */
+  --color-search-keyword-hl:  rgba(201,168,76,0.3) !important;
+
+  /* ---- Diff ---- */
+  --diffBlob-addition-bgColor-line:   rgba(122,138,74,0.12) !important;
+  --diffBlob-addition-bgColor-word:   rgba(122,138,74,0.25) !important;
+  --diffBlob-addition-bgColor-num:    rgba(122,138,74,0.08) !important;
+  --diffBlob-addition-fgColor-num:    #9e8e76 !important;
+  --diffBlob-deletion-bgColor-line:   rgba(155,58,58,0.12) !important;
+  --diffBlob-deletion-bgColor-word:   rgba(155,58,58,0.25) !important;
+  --diffBlob-deletion-bgColor-num:    rgba(155,58,58,0.08) !important;
+  --diffBlob-deletion-fgColor-num:    #9e8e76 !important;
+  --diffBlob-hunk-bgColor:            rgba(201,168,76,0.08) !important;
+  --diffBlob-expander-iconColor:      #9e8e76 !important;
+
+  --color-diff-blob-addition-bg:      rgba(122,138,74,0.12) !important;
+  --color-diff-blob-deletion-bg:      rgba(155,58,58,0.12) !important;
+
+  /* ---- Markdown / prose ---- */
+  --color-prettylights-syntax-comment:            #7a6d5b !important;
+  --color-prettylights-syntax-constant:           #c9a84c !important;
+  --color-prettylights-syntax-entity:             #c9944c !important;
+  --color-prettylights-syntax-storage-modifier:   #9b3a3a !important;
+  --color-prettylights-syntax-entity-tag:         #7a8a4a !important;
+  --color-prettylights-syntax-keyword:            #9b3a3a !important;
+  --color-prettylights-syntax-string:             #7a8a4a !important;
+  --color-prettylights-syntax-variable:           #c9944c !important;
+  --color-prettylights-syntax-markup-heading:     #d4c8b0 !important;
+  --color-prettylights-syntax-markup-bold:        #d4c8b0 !important;
+  --color-prettylights-syntax-markup-italic:      #d4c8b0 !important;
+  --color-prettylights-syntax-markup-inserted-bg: rgba(122,138,74,0.2) !important;
+  --color-prettylights-syntax-markup-deleted-bg:  rgba(155,58,58,0.2) !important;
+  --color-prettylights-syntax-string-regexp:      #c9a84c !important;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #5a4e42 !important;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #9b3a3a !important;
+  --color-prettylights-syntax-carriage-return-bg: #9b3a3a !important;
+
+  /* ---- Code blocks ---- */
+  --codeMirror-bgColor:       #15120f !important;
+  --codeMirror-fgColor:       #d4c8b0 !important;
+  --codeMirror-gutters-bgColor: #15120f !important;
+  --codeMirror-gutterMarker-fgColor-default: #9e8e76 !important;
+  --codeMirror-cursor-fgColor: #d4c8b0 !important;
+  --codeMirror-activeline-bgColor: rgba(62,54,48,0.3) !important;
+  --codeMirror-selection-bgColor: rgba(201,168,76,0.15) !important;
+  --codeMirror-matchingBracket-fgColor: #c9a84c !important;
+  --codeMirror-lines-bgColor: #15120f !important;
+
+  /* ---- Timeline ---- */
+  --color-timeline-badge-bg:  #2e2823 !important;
+  --color-timeline-text:      #9e8e76 !important;
+
+  /* ---- Avatars ---- */
+  --avatar-borderColor:       #3d3630 !important;
+  --avatar-bgColor:           #2e2823 !important;
+  --avatar-shadow:            0 0 0 1px #3d3630 !important;
+
+  /* ---- Counter badges ---- */
+  --counter-bgColor:          #2e2823 !important;
+  --counter-fgColor:          #d4c8b0 !important;
+  --counterLabel-bgColor:     rgba(201,168,76,0.15) !important;
+  --counterLabel-fgColor:     #c9a84c !important;
+
+  /* ---- Selection ---- */
+  --color-selection-bg:       rgba(201,168,76,0.2) !important;
+
+  /* ---- Scrollbar ---- */
+  --color-scrollbar-thumb-bg: #3d3630 !important;
+  --color-scrollbar-track-bg: #1a1613 !important;
+
+  /* ---- Shadow ---- */
+  --shadow-resting-small:     0 1px 3px rgba(0,0,0,0.5) !important;
+  --shadow-resting-medium:    0 3px 6px rgba(0,0,0,0.4) !important;
+  --shadow-floating-large:    0 8px 24px rgba(0,0,0,0.5) !important;
+
+  /* ---- Overlay ---- */
+  --overlay-bgColor:          #211e1a !important;
+  --overlay-borderColor:      #3d3630 !important;
+  --overlay-shadow:           0 8px 24px rgba(0,0,0,0.5) !important;
+
+  /* ---- Underline nav ---- */
+  --underlineNav-borderColor-active: #c9a84c !important;
+
+  /* ---- Control / inputs ---- */
+  --control-bgColor-rest:     #211e1a !important;
+  --control-bgColor-hover:    #2e2823 !important;
+  --control-bgColor-active:   #3d3630 !important;
+  --control-fgColor-rest:     #d4c8b0 !important;
+  --control-borderColor-rest: #3d3630 !important;
+  --control-borderColor-emphasis: #5a4e42 !important;
+
+  --controlKnob-bgColor-rest: #d4c8b0 !important;
+  --controlKnob-bgColor-checked: #1a1613 !important;
+  --controlTrack-bgColor-rest: #2e2823 !important;
+  --controlTrack-bgColor-checked: #c9a84c !important;
+
+  /* ---- Markdown body ---- */
+  --color-border-muted:       #2e2823 !important;
+}
+
+/* ---- Explicit overrides for elements that resist variables ---- */
+
+/* Global header / nav bar */
+.AppHeader,
+.Header,
+header[role="banner"],
+nav.js-header-wrapper {
+  background-color: #15120f !important;
+  border-bottom-color: #2e2823 !important;
+}
+
+/* Repository tabs underline */
+.UnderlineNav-item[aria-current="page"],
+.UnderlineNav-item.selected {
+  border-bottom-color: #c9a84c !important;
+}
+
+/* Repo file browser row hover */
+.react-directory-row:hover,
+div[data-testid="repos-file-tree-container"] [aria-selected="true"] {
+  background-color: #2e2823 !important;
+}
+
+/* Markdown body */
+.markdown-body {
+  color: #d4c8b0 !important;
+}
+
+.markdown-body a {
+  color: #c9a84c !important;
+}
+
+.markdown-body code,
+.markdown-body pre {
+  background-color: #15120f !important;
+  border-color: #2e2823 !important;
+}
+
+.markdown-body blockquote {
+  border-left-color: #3d3630 !important;
+  color: #9e8e76 !important;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  border-color: #2e2823 !important;
+}
+
+.markdown-body table tr {
+  background-color: #1a1613 !important;
+  border-color: #2e2823 !important;
+}
+
+.markdown-body table tr:nth-child(2n) {
+  background-color: #211e1a !important;
+}
+
+.markdown-body hr {
+  background-color: #2e2823 !important;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  color: #d4c8b0 !important;
+  border-bottom-color: #2e2823 !important;
+}
+
+/* Flash banners */
+.flash,
+.flash-warn,
+.flash-error,
+.flash-success {
+  background-color: #211e1a !important;
+  border-color: #3d3630 !important;
+}
+
+/* Sidebar widgets */
+.BorderGrid-cell {
+  border-color: #2e2823 !important;
+}
+
+/* Contribution graph */
+.ContributionCalendar-day[data-level="0"] { fill: #211e1a !important; }
+.ContributionCalendar-day[data-level="1"] { fill: rgba(201,168,76,0.2) !important; }
+.ContributionCalendar-day[data-level="2"] { fill: rgba(201,168,76,0.4) !important; }
+.ContributionCalendar-day[data-level="3"] { fill: rgba(201,168,76,0.65) !important; }
+.ContributionCalendar-day[data-level="4"] { fill: #c9a84c !important; }
+
+/* Loading bar */
+.turbo-progress-bar {
+  background-color: #c9a84c !important;
+}
+
+/* Scrollbar styling for WebKit browsers */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1613;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3630;
+  border-radius: 5px;
+  border: 2px solid #1a1613;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a4e42;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline-color: #c9a84c !important;
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.3) !important;
+}
+`;
+
+  GM_addStyle(css);
+})();
